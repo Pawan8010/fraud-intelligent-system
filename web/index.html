@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="SentinelFlow gives fraud teams one place to detect, explain, and review risky payments in real time.">
+  <title>SentinelFlow — Real-time fraud operations</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500&display=swap" rel="stylesheet">
+  <meta name="theme-color" content="#10263d">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body class="landing">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header wrap">
+    <a class="brand" href="./" aria-label="SentinelFlow home"><span class="brand-mark">S</span><span>SentinelFlow</span></a>
+    <button class="landing-menu-button" id="landing-menu-button" type="button" aria-expanded="false" aria-controls="landing-nav"><span></span><span></span><span></span><span class="sr-only">Toggle navigation</span></button>
+    <nav class="nav" id="landing-nav" aria-label="Main navigation"><a href="#platform">Product</a><a href="#architecture">How it works</a><a href="#results">Technology</a><a class="mobile-console-link" href="dashboard.html">Open console</a></nav>
+    <a class="button button-small button-ghost" href="dashboard.html">Open operations console</a>
+  </header>
+  <main id="main-content">
+    <section class="hero wrap">
+      <div class="hero-copy reveal">
+        <div class="eyebrow"><span class="status-dot"></span> Real-time fraud operations</div>
+        <h1>Review less noise.<br><em>Stop more fraud.</em></h1>
+        <p class="hero-lede">SentinelFlow brings streaming signals, model evidence, historical cases, and agent reasoning into one clear decision—while the payment is still in flight.</p>
+        <div class="hero-actions"><a class="button button-primary" href="dashboard.html">Explore the console <span aria-hidden="true">→</span></a><a class="text-link" href="#architecture">How decisions are made</a></div>
+        <div class="proof-line"><span>Typical decision time</span><strong>1.5–2.7 seconds</strong><i></i><span>Signals evaluated</span><strong>19</strong></div>
+      </div>
+      <div class="product-window reveal delay-1" aria-label="Fraud operations console preview">
+        <div class="window-bar"><span class="window-brand"><b>S</b> SentinelFlow</span><span class="window-path">Operations / Live feed</span><span class="window-live"><i></i> Live</span></div>
+        <div class="window-body"><aside class="mini-nav"><i></i><i></i><i></i><i></i><span></span></aside><div class="window-content">
+          <div class="window-title"><div><small>TRANSACTION REVIEW</small><strong>Payment risk</strong></div><span>TXN-7F2A91</span></div>
+          <div class="review-grid"><div class="decision-card"><div class="decision-label"><span>Decision</span><b class="risk-badge">Block</b></div><strong class="risk-score">98.7<small>/ 100</small></strong><div class="score-track"><i></i></div><p>Strong match to confirmed card-testing activity.</p></div><div class="signal-list"><div><span>Velocity</span><b>15 in 5 min</b></div><div><span>Case similarity</span><b>82%</b></div><div><span>Agent consensus</span><b>10 of 10</b></div><div><span>Device</span><b>Automation likely</b></div></div></div>
+          <div class="evidence"><div><span>01</span><p><b>Unusual velocity</b>Frequency is 4.8× above this customer’s baseline.</p></div><div><span>02</span><p><b>Historical precedent</b>Three confirmed cases share this behavior pattern.</p></div><div><span>03</span><p><b>Explainable outcome</b>Evidence and agent reasoning are stored for review.</p></div></div>
+        </div></div>
+      </div>
+    </section>
+    <section class="metric-strip" id="results"><div class="wrap technology-row"><span>STREAMING</span><b>Apache Kafka</b><span>SCORING</span><b>XGBoost + SHAP</b><span>REASONING</span><b>LangChain agents</b><span>MEMORY</span><b>ChromaDB</b></div></section>
+    <section class="section wrap" id="platform">
+      <div class="section-heading"><div><span class="section-kicker">Built for the review queue</span><h2>Everything an analyst needs.<br>Nothing they don’t.</h2></div><p>Each decision arrives with enough context to act quickly: what happened, why it matters, and which evidence changed the outcome.</p></div>
+      <div class="product-points"><article><span class="point-number">01</span><h3>See the full payment context</h3><p>Velocity, customer baseline, merchant, location, device, and transaction metadata are joined before scoring.</p><a href="dashboard.html#analyze">Analyze a transaction →</a></article><article><span class="point-number">02</span><h3>Understand every decision</h3><p>SHAP feature contributions and specialist agent reasoning explain why a payment was blocked, reviewed, or approved.</p><a href="dashboard.html#overview">View decision feed →</a></article><article><span class="point-number">03</span><h3>Learn from confirmed cases</h3><p>Relevant historical fraud is retrieved at decision time. Analyst feedback updates memory and the online model continuously.</p><a href="#architecture">See the feedback loop →</a></article></div>
+    </section>
+    <section class="section workflow-section" id="architecture"><div class="wrap workflow-layout">
+      <div class="workflow-copy"><span class="section-kicker">A decision, not a black box</span><h2>Five stages.<br>One audit trail.</h2><p>Java handles stateful streaming. Python handles models and reasoning. PostgreSQL preserves the complete record for investigation and compliance.</p><a class="button button-light" href="dashboard.html#architecture">Inspect system architecture <span aria-hidden="true">→</span></a></div>
+      <ol class="workflow-list"><li><span>01</span><div><b>Enrich</b><p>Join the payment with five-minute velocity and customer context.</p></div><small>Kafka Streams</small></li><li><span>02</span><div><b>Score</b><p>Evaluate 19 features and record model contributions.</p></div><small>XGBoost + SHAP</small></li><li><span>03</span><div><b>Recall</b><p>Retrieve the closest confirmed cases from institutional memory.</p></div><small>ChromaDB RAG</small></li><li><span>04</span><div><b>Reason</b><p>Specialist agents compare evidence and reach consensus.</p></div><small>LangChain</small></li><li><span>05</span><div><b>Learn</b><p>Feed analyst outcomes back into models and case memory.</p></div><small>River</small></li></ol>
+    </div></section>
+    <section class="cta wrap"><div><span class="section-kicker">Start with a real transaction</span><h2>From signal to decision,<br>in one workspace.</h2></div><a class="button button-primary" href="dashboard.html#analyze">Open SentinelFlow <span aria-hidden="true">→</span></a></section>
+  </main>
+  <footer class="footer wrap"><a class="brand" href="./"><span class="brand-mark">S</span><span>SentinelFlow</span></a><p>Streaming fraud intelligence for modern payment teams.</p><span>© <span id="year"></span></span></footer>
+  <script src="assets/app.js" defer></script>
+</body>
+</html>

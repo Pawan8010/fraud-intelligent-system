@@ -1,5 +1,11 @@
 # Streaming Fraud Intelligence
 
+> **Web experience:** a responsive HTML/CSS/JavaScript landing page and operations console are included at `http://localhost:3000`. The console connects to the real analysis, investigation, health, and PostgreSQL analytics endpoints through an Nginx reverse proxy.
+
+When the containerized APIs are unavailable, the console visibly switches to **Demo data** mode. Dashboard data, transaction analysis, and architecture chat remain interactive for UI evaluation; production XGBoost, RAG, and LLM results are used automatically when the APIs become healthy.
+
+See [DEPLOYMENT.md](DEPLOYMENT.md) for production-oriented setup, public exposure, and hardening guidance.
+
 > **Kafka Streams + XGBoost + PostgreSQL + LangChain Agents + ChromaDB RAG + River Online Learning – a self-improving fraud detection pipeline with polyglot persistence**
 
 A distributed, cloud-native, event-driven fraud detection system — hybrid Java/Python microservices combining

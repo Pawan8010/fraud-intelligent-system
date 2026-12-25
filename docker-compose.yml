@@ -46,6 +46,21 @@ x-python-env: &python-env
 
 services:
 
+  # Web experience - landing page + operational console
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile.web
+    container_name: fraud-web
+    networks:
+      - fraud-net
+    ports:
+      - "3000:80"
+    depends_on:
+      - fastapi
+      - analytics
+    restart: unless-stopped
+
   # ── Kafka broker (KRaft mode) ───────────────────────────────────────────────
   kafka:
     image: confluentinc/cp-kafka:7.8.0
