@@ -1,37 +1,65 @@
-# Streaming Fraud Intelligence
+# Fraud Intelligence System
 
-> **Web experience:** a responsive HTML/CSS/JavaScript landing page and operations console are included at `http://localhost:3000`. The console connects to the real analysis, investigation, health, and PostgreSQL analytics endpoints through an Nginx reverse proxy.
+An end-to-end, real-time fraud detection platform built with Kafka Streams, XGBoost, PostgreSQL, LangChain agents,
+ChromaDB RAG, and River online learning. It enriches payment events, scores risk, explains decisions, preserves an
+auditable history, and continuously learns from analyst feedback.
 
-When the containerized APIs are unavailable, the console visibly switches to **Demo data** mode. Dashboard data, transaction analysis, and architecture chat remain interactive for UI evaluation; production XGBoost, RAG, and LLM results are used automatically when the APIs become healthy.
+[![Repository](https://img.shields.io/badge/repository-public-2ea44f?style=flat-square&logo=github)](https://github.com/Pawan8010/fraud-intelligent-system)
+[![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?style=flat-square&logo=docker&logoColor=white)](docker-compose.yml)
+[![Java](https://img.shields.io/badge/Java-Kafka%20Streams-ED8B00?style=flat-square&logo=openjdk&logoColor=white)](pom.xml)
+[![Python](https://img.shields.io/badge/Python-ML%20%26%20Agents-3776AB?style=flat-square&logo=python&logoColor=white)](python-ml)
+[![Kubernetes](https://img.shields.io/badge/Kubernetes-GKE-326CE5?style=flat-square&logo=kubernetes&logoColor=white)](k8s/README.md)
+[![License](https://img.shields.io/github/license/Pawan8010/fraud-intelligent-system?style=flat-square)](LICENSE)
 
-See [DEPLOYMENT.md](DEPLOYMENT.md) for production-oriented setup, public exposure, and hardening guidance.
+## Working Prototype
 
-> **Kafka Streams + XGBoost + PostgreSQL + LangChain Agents + ChromaDB RAG + River Online Learning – a self-improving fraud detection pipeline with polyglot persistence**
+<p align="center">
+  <img src="docs/screenshot_engine.png" alt="Fraud Intelligence System working dashboard showing live transaction decisions, RAG retrieval statistics, and service health" width="100%">
+</p>
 
-A distributed, cloud-native, event-driven fraud detection system — hybrid Java/Python microservices combining
-Kafka Streams real-time enrichment, XGBoost ML inference with SHAP explainability, PostgreSQL audit trail with
-dual-write pattern, ChromaDB RAG (historical and confirmed fraud case retrieval with chain-of-thought agent guidance),
-LangChain multi-agent LLM analysis, River online learning, and FastAPI endpoints for both transaction analysis
-and SQL analytics — all wired as a continuous feedback loop.
+The working dashboard visualizes the live transaction stream, fraud decisions, agent consensus, RAG similarity,
+confidence lift, and the health of every pipeline service. A second responsive operations console is available at
+`http://localhost:3000`; it automatically uses transparent demo data when the backend is offline and switches to live
+XGBoost, RAG, agent, and PostgreSQL results when the services become healthy.
 
-**Runs locally with `docker compose up -d`, or fully cloud-deployed on Kubernetes (GKE) with Strimzi Kafka, 
-Secret Manager, and Artifact Registry — see [Google Cloud Deployment](#google-cloud-deployment-gcp) below.**
+## Highlights
 
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Siddhartha_Devineni-blue?style=flat&logo=linkedin)](https://www.linkedin.com/in/siddhartha-devineni/)
-[![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?style=flat&logo=docker)](docker-compose.yml)
-[![Kubernetes](https://img.shields.io/badge/Kubernetes-GKE-326CE5?style=flat&logo=kubernetes)](k8s/README.md)
+| Capability | Implementation |
+| --- | --- |
+| Real-time enrichment | Kafka Streams velocity windows and customer-profile joins |
+| Explainable ML | XGBoost scoring with SHAP feature contributions |
+| Multi-agent analysis | Five specialist LangChain agents plus collaboration and consensus |
+| Historical memory | ChromaDB retrieval of similar confirmed fraud cases |
+| Continuous learning | River online model updates from analyst feedback |
+| Audit and analytics | PostgreSQL dual writes with FastAPI analytics endpoints |
+| Deployment | Docker Compose locally and Kubernetes/GKE in production |
 
----
+## Quick Start
 
-## See It In Action
+```bash
+cp env.example .env
+# Add GROQ_API_KEY to .env for live LLM agent analysis.
+docker compose up -d --build
+```
 
-![Streaming Fraud Intelligence Dashboard](docs/demo_shot_engine_gif.gif)
+Open the interfaces after the containers become healthy:
 
-> Real-time Streamlit dashboard: live transaction feed with LLM-decided fraud patterns, RAG similarity scores, agent
-> consensus, and a ~8% confidence improvement panel showing the measurable impact of ChromaDB historical case retrieval
-> on
-> agent reasoning.
-![Dashboard screenshot](docs/agentic_fraud_rag_with_fresh_models.png)
+- Web experience and operations console: <http://localhost:3000>
+- Streamlit intelligence dashboard: <http://localhost:8501>
+- FastAPI service: <http://localhost:8000>
+- Kafka UI: <http://localhost:8090>
+
+The web console remains usable in demo mode before the full backend is available. See [DEPLOYMENT.md](DEPLOYMENT.md)
+for production exposure and hardening, or jump to [Running Locally](#running-locally) for detailed setup instructions.
+
+## See It in Action
+
+![Animated fraud detection workflow](docs/demo_shot_engine_gif.gif)
+
+The real-time dashboard shows the transaction feed, LLM-classified fraud patterns, RAG similarity scores, agent
+consensus, and the measurable confidence improvement provided by confirmed historical cases.
+
+![RAG-enhanced fraud intelligence dashboard](docs/agentic_fraud_rag_with_fresh_models.png)
 
 ---
 
